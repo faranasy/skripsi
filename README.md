@@ -65,3 +65,22 @@ Konfigurasi seed, fold, threshold, dan kandidat parameter ada di [configs/models
 | `predictions.csv`, `false_negatives.csv`, `scenario_recall.csv` | Prediksi uji, kasus BERISIKO yang terlewat, dan recall menurut skenario |
 
 Lihat [hasil pelatihan baseline](docs/03_MODEL_COMPARISON.md) untuk interpretasi hasil.
+
+## Evaluasi dan inferensi (Fase 6–8)
+
+Fase 5 ditunda. Perintah berikut menyelesaikan evaluasi baseline, membandingkan keempat model, dan membangun bundel inferensi. Jalankan dari akar repo di virtual environment setelah memasang dependensi.
+
+```bash
+python -m scripts.build_features
+python -m scripts.train_models
+python -m scripts.finalize_model
+python -m unittest discover -s tests -v
+```
+
+`scripts.finalize_model` membaca `reports/experiments/baseline.zip` yang dihasilkan dari kedua mode. Hasilnya tersedia dalam `models/final_bundle.zip`, berisi laporan evaluasi, confusion matrix PNG, kesalahan per prediksi, konfigurasi, dan empat estimator. Model bawaan untuk inferensi adalah Random Forest per rekaman.
+
+```bash
+python -m scripts.predict "path/rekaman.csv"
+```
+
+Inferensi memerlukan satu rekaman dengan enam kanal terkalibrasi dan kolom `sample_index` serta `elapsed_ms` sesuai sampling. Proses ini memakai urutan fitur dan threshold dari bundel. [Evaluasi model](docs/05_FINAL_EVALUATION.md) · [Model card](docs/06_MODEL_CARD.md)

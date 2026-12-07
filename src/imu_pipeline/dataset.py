@@ -172,31 +172,52 @@ def read_table(path: Path, required: tuple[str, ...]) -> list[dict[str, str]]:
         raise DatasetError(f"Gagal membaca {path.name}: {exc}") from exc
 
 
-def parse_recording(raw: bytes, config: DatasetConfig) -> tuple[list[dict[str, str]], NDArray[np.float64]]:
-    required = (*NUMERIC_COLUMNS, "label", "scenario")
+def read_sample_rows(raw: bytes, required: tuple[str, ...], sample_count: int) -> list[dict[str, str]]:
     stream = io.StringIO(raw.decode("utf-8-sig"), newline="")
     rows = list(csv_rows(stream, required))
-    if len(rows) != config.samples_per_record:
-        raise DatasetError(f"Jumlah sampel {len(rows)}, seharusnya {config.samples_per_record}.")
+    if len(rows) != sample_count:
+        raise DatasetError(f"Jumlah sampel {len(rows)}, seharusnya {sample_count}.")
     if any(not row[name] for row in rows for name in required):
         raise DatasetError("Ada nilai kosong pada kolom wajib.")
+    return rows
+
+
+def numeric_samples(rows: list[dict[str, str]], columns: tuple[str, ...]) -> NDArray[np.float64]:
     try:
-        numbers = np.array([[row[name] for name in NUMERIC_COLUMNS] for row in rows], dtype=float)
+        numbers = np.array([[row[name] for name in columns] for row in rows], dtype=float)
     except ValueError as exc:
         raise DatasetError("Ada nilai nonnumerik pada kolom numerik.") from exc
     if not np.isfinite(numbers).all():
         raise DatasetError("Ada NaN atau nilai tak hingga.")
-    indices = np.arange(len(rows))
+    return numbers
+
+
+def calibrated_signal(numbers: NDArray[np.float64], interval_ms: int) -> NDArray[np.float64]:
+    """Ekstrak enam kanal setelah pemeriksaan indeks dan timestamp."""
+    indices = np.arange(len(numbers))
     if not np.array_equal(numbers[:, 0], indices + 1):
         raise DatasetError("sample_index harus berurutan mulai dari 1.")
-    if not np.array_equal(numbers[:, 1], indices * config.interval_ms):
-        raise DatasetError(f"elapsed_ms harus berurutan mulai dari 0 dengan interval {config.interval_ms} ms.")
-    if not np.isin(numbers[:, -1], (0, 1)).all():
-        raise DatasetError("temp_valid harus bernilai 0 atau 1.")
-    sensor = np.ascontiguousarray(numbers[:, 2:2 + len(SENSOR_COLUMNS)], dtype="<f8")
+    if not np.array_equal(numbers[:, 1], indices * interval_ms):
+        raise DatasetError(f"elapsed_ms harus berurutan mulai dari 0 dengan interval {interval_ms} ms.")
+    sensor = np.array(numbers[:, 2:2 + len(SENSOR_COLUMNS)], order="C", dtype="<f8", copy=True)
     sensor[sensor == 0] = 0.0
     sensor.setflags(write=False)
+    return sensor
+
+
+def parse_recording(raw: bytes, config: DatasetConfig) -> tuple[list[dict[str, str]], NDArray[np.float64]]:
+    rows = read_sample_rows(raw, (*NUMERIC_COLUMNS, "label", "scenario"), config.samples_per_record)
+    numbers = numeric_samples(rows, NUMERIC_COLUMNS)
+    sensor = calibrated_signal(numbers, config.interval_ms)
+    if not np.isin(numbers[:, -1], (0, 1)).all():
+        raise DatasetError("temp_valid harus bernilai 0 atau 1.")
     return rows, sensor
+
+
+def parse_inference_recording(raw: bytes, sample_count: int, interval_ms: int) -> NDArray[np.float64]:
+    columns = ("sample_index", "elapsed_ms", *SENSOR_COLUMNS)
+    rows = read_sample_rows(raw, columns, sample_count)
+    return calibrated_signal(numeric_samples(rows, columns), interval_ms)
 
 
 def validate_annotations(candidate: Candidate, rows: list[dict[str, str]]) -> int:

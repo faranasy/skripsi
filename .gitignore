@@ -4,3 +4,4 @@ __pycache__/
 /reports/dataset_audit/*.json
 /data/processed/
 /reports/experiments/*.zip
+/models/final_bundle.zip
