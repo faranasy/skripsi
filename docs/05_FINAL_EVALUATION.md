@@ -13,6 +13,8 @@ Evaluasi ini menguji baseline dari 53 rekaman (`27 NORMAL`, `26 BERISIKO`) tanpa
 
 Random Forest dipilih untuk inferensi karena memberikan recall BERISIKO dan F1 tertinggi pada unit per rekaman yang digunakan saat prediksi. Urutan seleksi memakai recall, F1, balanced accuracy, simpangan baku F1 terendah, lalu jumlah false negative terendah. XGBoost tetap menjadi algoritma utama yang dievaluasi dalam penelitian dan memperoleh ROC-AUC per rekaman tertinggi, 0,9915. Pada threshold yang digunakan, Random Forest mendeteksi satu kejadian berisiko lebih banyak dengan satu tambahan false positive.
 
+![Confusion matrix Random Forest dan XGBoost per rekaman dan per window](figures/confusion_matrices.png)
+
 ### Confusion matrix Random Forest per rekaman
 
 | Label aktual | Prediksi NORMAL | Prediksi BERISIKO |
