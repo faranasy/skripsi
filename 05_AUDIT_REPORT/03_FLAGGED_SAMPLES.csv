@@ -1,0 +1,3 @@
+source_file,sample_index,elapsed_ms,accel_x_mps2,accel_y_mps2,accel_z_mps2,gyro_x_cal_rads,gyro_y_cal_rads,gyro_z_cal_rads,accel_mag_mps2,gyro_mag_rads,temp_C,anomaly_type,reason
+data sudden lane/sudden lane/BERISIKO_SUDDEN_LANE_009_20261207_125821.csv,422,8420,0.96781,2.08026,1.14293,0.1241,-3.62161,0.15066,2.5632843869925943,3.626866173116951,39.1,GYRO_SPIKE_GT_3_5,"Magnitudo gyro 3.63 rad/s (> 3.5 rad/s), rotasi/getaran kuat."
+data zigzag/zigzag/BERISIKO_ZIGZAG_002_20261206_225727.csv,77,1520,-1.90642,0.47464,6.37648,0.0493,-3.54658,0.02372,6.672272291835818,3.547001948801269,32.07,GYRO_SPIKE_GT_3_5,"Magnitudo gyro 3.55 rad/s (> 3.5 rad/s), rotasi/getaran kuat."
