@@ -1,0 +1,41 @@
+seed: 42
+outer_splits: 5
+inner_splits: 3
+threshold: 0.50
+models:
+  decision_tree:
+    base: {criterion: gini, max_depth: 3, min_samples_split: 4, min_samples_leaf: 2}
+    candidates:
+      - {}
+      - {max_depth: 2, min_samples_leaf: 3}
+      - {max_depth: 4, criterion: entropy, class_weight: balanced}
+      - {min_samples_split: 6, min_samples_leaf: 3, class_weight: balanced}
+  knn:
+    base: {n_neighbors: 5, weights: uniform, metric: minkowski, p: 2}
+    candidates:
+      - {}
+      - {n_neighbors: 3, weights: distance}
+      - {n_neighbors: 7, weights: distance}
+      - {n_neighbors: 5, weights: distance, p: 1}
+  random_forest:
+    base: {n_estimators: 150, max_depth: 4, min_samples_split: 4, min_samples_leaf: 2, max_features: sqrt}
+    candidates:
+      - {}
+      - {max_depth: 3, min_samples_leaf: 3, class_weight: balanced}
+      - {n_estimators: 200, max_depth: 6, max_features: 0.5}
+      - {min_samples_split: 6, min_samples_leaf: 3, max_features: 0.5, class_weight: balanced}
+  xgboost:
+    base:
+      n_estimators: 150
+      max_depth: 2
+      learning_rate: 0.05
+      min_child_weight: 3
+      subsample: 0.8
+      colsample_bytree: 0.8
+      reg_lambda: 5
+      eval_metric: logloss
+    candidates:
+      - {}
+      - {n_estimators: 100, max_depth: 1, min_child_weight: 2}
+      - {n_estimators: 100, max_depth: 3, min_child_weight: 2, reg_lambda: 8}
+      - {n_estimators: 200, learning_rate: 0.03, min_child_weight: 2}

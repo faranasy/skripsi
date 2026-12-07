@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.venv/
+/reports/dataset_audit/*.json
+/data/processed/
+/reports/experiments/*.zip

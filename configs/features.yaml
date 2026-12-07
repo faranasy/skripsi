@@ -1,0 +1,6 @@
+window_samples: 125
+window_stride_samples: 62
+minimum_event_overlap_percent: 50
+moving_average_ms: 500
+yaw_reversal_threshold_rads: 0.15
+yaw_band_hz: [0.2, 1.5]

@@ -1,0 +1,6 @@
+manifest: configs/approved_recordings.csv
+audit: 05_AUDIT_REPORT/02_PER_RECORD_AUDIT.csv
+exclusion_log: 05_AUDIT_REPORT/02B_EXCLUDED_RECORDS_LOG.csv
+quarantine: 99_EXCLUDED_HOLD_REVIEW
+samples_per_record: 500
+interval_ms: 20
