@@ -1,10 +1,10 @@
 # Product Requirements Document (PRD)
 ## Sistem Deteksi Perilaku Berkendara Berisiko pada Sepeda Motor Menggunakan Sensor IMU Berbasis ESP32 dan Algoritma XGBoost
 
-**Versi Dokumen:** 1.0  
+**Versi Dokumen:** 1.1  
 **Tanggal:** 7 Desember 2026  
 **Repositori:** `https://github.com/faranasy/skripsi`  
-**Status Proyek:** Tahap 1 (Audit Dataset & Pembaruan Firmware) Selesai — Tahap 2 (Pelengkapan Dataset Target 120 Rekaman) Berjalan  
+**Status Proyek:** Tahap 1 (Audit & Kurasi 53 File `PASS_KANDIDAT`) Selesai — Memulai Uji Coba Training XGBoost Mode 53 File Layak
 
 ---
 
@@ -93,6 +93,17 @@ Seluruh metadata rekaman bersih terdokumentasi di `05_AUDIT_REPORT/09_METADATA_T
 
 ## 5. Persyaratan Pipeline Machine Learning (XGBoost)
 
+### 5.1 Mode Training Awal: Uji Coba 53 File `PASS_KANDIDAT`
+Sebelum pengambilan sisa 67 rekaman selesai, sistem menjalankan **Mode Training Baseline 53 File** dengan ketentuan ketat berikut:
+- **Sumber Data Tunggal:** Hanya menggunakan 53 file yang berstatus `PASS_KANDIDAT` pada `05_AUDIT_REPORT/02_PER_RECORD_AUDIT.csv` (`NORMAL=27`, `PENGEREMAN=8`, `AKSELERASI=7`, `SUDDEN_LANE_CHANGE=8`, `ZIGZAG=3`). Seluruh 17 file di `99_EXCLUDED_HOLD_REVIEW/` wajib dikecualikan.
+- **Pelabelan Window Berbasis `event_time_estimate`:** Membaca kolom `event_time_estimate` dari `05_AUDIT_REPORT/09_METADATA_TEMPLATE.csv` agar window pra-manuver yang tenang pada file `BERISIKO` tidak salah dilabeli `BERISIKO` (minimal overlap `>= 50%` dengan rentang kejadian untuk mendapat label skenario berisiko; window tenang pra-kejadian diberi label `NORMAL` atau dieksklusi sesuai mode).
+- **Validasi Silang Anti-Leakage:** Seluruh 53 file berasal dari `RIDER_01`, sehingga pembagian fold wajib berbasis `record_id` menggunakan **`StratifiedGroupKFold`**:
+  - Klasifikasi multi-skenario (5 kelas): `n_splits = 3` (mengikuti batas `ZIGZAG = 3` rekaman agar setiap *test fold* memuat minimal 1 rekaman `ZIGZAG`).
+  - Klasifikasi biner (`NORMAL` vs `BERISIKO`): `n_splits = 5`.
+- **Penanganan Ketimpangan Kelas:** Menggunakan pembobotan sampel seimbang (`sample_weight`) saat training XGBoost karena distribusi belum merata (`NORMAL=27` vs `ZIGZAG=3`).
+- **Status Ilmiah Hasil:** Metrik pada mode 53 file diposisikan sebagai **baseline awal (*proof-of-concept*)**, bukan hasil final skripsi sebelum dataset mendekati target 120 rekaman.
+
+### 5.2 Spesifikasi Pipeline Fitur & Evaluasi XGBoost
 1. **Ekstraksi Fitur:** Ekstraksi fitur statistik, distribusi, energi, dan frekuensi dari 6 kanal IMU (`accel_x/y/z`, `gyro_x/y/z_cal`) serta magnitudo `accel_mag` dan `gyro_mag`:
    - Longitudinal: `mean`, `min`, `max`, `p5`, `p95`, `range` (termasuk nilai terhalus MA 0,5 s).
    - Lateral & Rotasi: `std`, `rms`, `peak-to-peak`, `Signal Magnitude Area (SMA)`, `energy`, `skewness`, `kurtosis`.
@@ -102,7 +113,7 @@ Seluruh metadata rekaman bersih terdokumentasi di `05_AUDIT_REPORT/09_METADATA_T
    - Pada rekaman `PENGEREMAN`, `AKSELERASI`, dan `SUDDEN_LANE_CHANGE`, 40%–60% detik awal adalah berkendara stabil sebelum manuver dimulai. Window pra-manuver **tidak boleh** otomatis dilabeli `BERISIKO`; pelabelan window harus mengacu pada `event_time_estimate`.
 3. **Pembagian Data Anti-Leakage:**
    - Seluruh window dari satu file wajib tetap berada pada satu kelompok (`record_id`) menggunakan **`StratifiedGroupKFold`** (atau **Leave-One-Subject-Out / `GroupKFold(groups=rider_id)`** apabila data multi-pengendara ditambahkan).
-4. **Kriteria Evaluasi Model (Setelah Data Mencukupi & Disetujui):**
+4. **Kriteria Evaluasi Model:**
    - Evaluasi menggunakan **Accuracy**, **Precision**, **Recall**, **F1-score (macro dan per-kelas)**, serta **Confusion Matrix** pada test fold yang terpisah penuh di level rekaman/pengendara.
 
 ---
@@ -127,9 +138,9 @@ Seluruh metadata rekaman bersih terdokumentasi di `05_AUDIT_REPORT/09_METADATA_T
 | Fase | Aktivitas | Status |
 |---|---|---|
 | **Fase 1: Akuisisi Awal & Audit** | Audit 70 file awal, karantina 17 file `HOLD`/`REVIEW`, pengisian metadata 53 file bersih, pembaruan firmware `.ino` | **Selesai** |
-| **Fase 2: Pelengkapan Dataset** | Compile/upload firmware baru ke ESP32; ambil sisa 67 rekaman (prioritas `ZIGZAG` +12, `AKSELERASI` +8, `PENGEREMAN` +7, `SUDDEN_LANE_CHANGE` +7, `NORMAL` +33); audit ulang dengan `audit_dataset.py` | **Berikutnya** |
-| **Fase 3: Feature Engineering & Training XGBoost** | Ekstraksi fitur berbasis window tervalidasi `event_time_estimate`, evaluasi `StratifiedGroupKFold` / LOSO, hyperparameter tuning XGBoost | **Menunggu Fase 2** |
-| **Fase 4: Evaluasi & Penulisan Skripsi** | Analisis confusion matrix, feature importance, batasan penelitian, dan penyusunan laporan akhir | **Terjadwal** |
+| **Fase 2: Uji Coba Training XGBoost (Mode 53 File)** | Implementasi ekstraksi fitur, windowing berbasis `event_time_estimate`, dan training baseline XGBoost pada 53 file `PASS_KANDIDAT` | **Berjalan** |
+| **Fase 3: Pelengkapan Dataset & Re-Training** | Compile/upload firmware baru ke ESP32; ambil sisa 67 rekaman (prioritas `ZIGZAG` +12, `AKSELERASI` +8, `PENGEREMAN` +7, `SUDDEN_LANE_CHANGE` +7, `NORMAL` +33); audit ulang dan latih ulang XGBoost | **Berikutnya** |
+| **Fase 4: Evaluasi Final & Penulisan Skripsi** | Analisis confusion matrix, feature importance, batasan penelitian, dan penyusunan laporan akhir | **Terjadwal** |
 
 ### Risiko Utama & Mitigasi
 - **Risiko Getaran Dudukan / Jalan Rusak (seperti kasus `NORMAL_054–056`):** Pastikan modul di jok belakang terikat kencang dan bebas goyangan pitch sebelum setiap sesi pengambilan data; jalankan `audit_dataset.py` segera setelah mengambil data.
