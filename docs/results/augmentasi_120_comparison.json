@@ -1,0 +1,339 @@
+{
+  "strategy": "StratifiedGroupKFold(record_id)",
+  "threshold": 0.5,
+  "selected_model": "random_forest",
+  "models": {
+    "decision_tree": {
+      "original_only": {
+        "n_test": 82,
+        "n_normal": 39,
+        "n_berisiko": 43,
+        "tn": 36,
+        "fp": 3,
+        "fn": 1,
+        "tp": 42,
+        "accuracy": 0.9512195121951219,
+        "precision": 0.9333333333333333,
+        "recall": 0.9767441860465116,
+        "specificity": 0.9230769230769231,
+        "f1": 0.9545454545454546,
+        "f1_macro": 0.950956937799043,
+        "balanced_accuracy": 0.9499105545617174,
+        "roc_auc": 0.9490161001788908,
+        "scenario_recall": {
+          "TIDAK_ADA": [
+            36,
+            39
+          ],
+          "AKSELERASI": [
+            12,
+            12
+          ],
+          "PENGEREMAN": [
+            9,
+            9
+          ],
+          "SUDDEN_LANE_CHANGE": [
+            12,
+            13
+          ],
+          "ZIGZAG": [
+            9,
+            9
+          ]
+        }
+      },
+      "augmented": {
+        "n_test": 82,
+        "n_normal": 39,
+        "n_berisiko": 43,
+        "tn": 37,
+        "fp": 2,
+        "fn": 6,
+        "tp": 37,
+        "accuracy": 0.9024390243902439,
+        "precision": 0.9487179487179487,
+        "recall": 0.8604651162790697,
+        "specificity": 0.9487179487179487,
+        "f1": 0.9024390243902439,
+        "f1_macro": 0.9024390243902439,
+        "balanced_accuracy": 0.9045915324985092,
+        "roc_auc": 0.9487179487179487,
+        "scenario_recall": {
+          "TIDAK_ADA": [
+            37,
+            39
+          ],
+          "AKSELERASI": [
+            12,
+            12
+          ],
+          "PENGEREMAN": [
+            6,
+            9
+          ],
+          "SUDDEN_LANE_CHANGE": [
+            11,
+            13
+          ],
+          "ZIGZAG": [
+            8,
+            9
+          ]
+        },
+        "f1_mean": 0.8860423116615067,
+        "f1_std": 0.1304172421200463,
+        "f1_n_folds": 5
+      }
+    },
+    "knn": {
+      "original_only": {
+        "n_test": 82,
+        "n_normal": 39,
+        "n_berisiko": 43,
+        "tn": 39,
+        "fp": 0,
+        "fn": 4,
+        "tp": 39,
+        "accuracy": 0.9512195121951219,
+        "precision": 1.0,
+        "recall": 0.9069767441860465,
+        "specificity": 1.0,
+        "f1": 0.9512195121951219,
+        "f1_macro": 0.9512195121951219,
+        "balanced_accuracy": 0.9534883720930232,
+        "roc_auc": 0.9940369707811569,
+        "scenario_recall": {
+          "TIDAK_ADA": [
+            39,
+            39
+          ],
+          "AKSELERASI": [
+            9,
+            12
+          ],
+          "PENGEREMAN": [
+            8,
+            9
+          ],
+          "SUDDEN_LANE_CHANGE": [
+            13,
+            13
+          ],
+          "ZIGZAG": [
+            9,
+            9
+          ]
+        }
+      },
+      "augmented": {
+        "n_test": 82,
+        "n_normal": 39,
+        "n_berisiko": 43,
+        "tn": 39,
+        "fp": 0,
+        "fn": 3,
+        "tp": 40,
+        "accuracy": 0.9634146341463414,
+        "precision": 1.0,
+        "recall": 0.9302325581395349,
+        "specificity": 1.0,
+        "f1": 0.963855421686747,
+        "f1_macro": 0.9634091923248549,
+        "balanced_accuracy": 0.9651162790697674,
+        "roc_auc": 0.9749552772808586,
+        "scenario_recall": {
+          "TIDAK_ADA": [
+            39,
+            39
+          ],
+          "AKSELERASI": [
+            10,
+            12
+          ],
+          "PENGEREMAN": [
+            8,
+            9
+          ],
+          "SUDDEN_LANE_CHANGE": [
+            13,
+            13
+          ],
+          "ZIGZAG": [
+            9,
+            9
+          ]
+        },
+        "f1_mean": 0.9647058823529411,
+        "f1_std": 0.03221897397089213,
+        "f1_n_folds": 5
+      }
+    },
+    "random_forest": {
+      "original_only": {
+        "n_test": 82,
+        "n_normal": 39,
+        "n_berisiko": 43,
+        "tn": 36,
+        "fp": 3,
+        "fn": 0,
+        "tp": 43,
+        "accuracy": 0.9634146341463414,
+        "precision": 0.9347826086956522,
+        "recall": 1.0,
+        "specificity": 0.9230769230769231,
+        "f1": 0.9662921348314607,
+        "f1_macro": 0.9631460674157304,
+        "balanced_accuracy": 0.9615384615384616,
+        "roc_auc": 0.986881335718545,
+        "scenario_recall": {
+          "TIDAK_ADA": [
+            36,
+            39
+          ],
+          "AKSELERASI": [
+            12,
+            12
+          ],
+          "PENGEREMAN": [
+            9,
+            9
+          ],
+          "SUDDEN_LANE_CHANGE": [
+            13,
+            13
+          ],
+          "ZIGZAG": [
+            9,
+            9
+          ]
+        }
+      },
+      "augmented": {
+        "n_test": 82,
+        "n_normal": 39,
+        "n_berisiko": 43,
+        "tn": 37,
+        "fp": 2,
+        "fn": 0,
+        "tp": 43,
+        "accuracy": 0.975609756097561,
+        "precision": 0.9555555555555556,
+        "recall": 1.0,
+        "specificity": 0.9487179487179487,
+        "f1": 0.9772727272727273,
+        "f1_macro": 0.9754784688995215,
+        "balanced_accuracy": 0.9743589743589743,
+        "roc_auc": 0.9886702444841979,
+        "scenario_recall": {
+          "TIDAK_ADA": [
+            37,
+            39
+          ],
+          "AKSELERASI": [
+            12,
+            12
+          ],
+          "PENGEREMAN": [
+            9,
+            9
+          ],
+          "SUDDEN_LANE_CHANGE": [
+            13,
+            13
+          ],
+          "ZIGZAG": [
+            9,
+            9
+          ]
+        },
+        "f1_mean": 0.9777089783281733,
+        "f1_std": 0.03060164406972526,
+        "f1_n_folds": 5
+      }
+    },
+    "xgboost": {
+      "original_only": {
+        "n_test": 82,
+        "n_normal": 39,
+        "n_berisiko": 43,
+        "tn": 38,
+        "fp": 1,
+        "fn": 5,
+        "tp": 38,
+        "accuracy": 0.926829268292683,
+        "precision": 0.9743589743589743,
+        "recall": 0.8837209302325582,
+        "specificity": 0.9743589743589743,
+        "f1": 0.926829268292683,
+        "f1_macro": 0.926829268292683,
+        "balanced_accuracy": 0.9290399522957662,
+        "roc_auc": 0.9767441860465116,
+        "scenario_recall": {
+          "TIDAK_ADA": [
+            38,
+            39
+          ],
+          "AKSELERASI": [
+            12,
+            12
+          ],
+          "PENGEREMAN": [
+            9,
+            9
+          ],
+          "SUDDEN_LANE_CHANGE": [
+            8,
+            13
+          ],
+          "ZIGZAG": [
+            9,
+            9
+          ]
+        }
+      },
+      "augmented": {
+        "n_test": 82,
+        "n_normal": 39,
+        "n_berisiko": 43,
+        "tn": 38,
+        "fp": 1,
+        "fn": 5,
+        "tp": 38,
+        "accuracy": 0.926829268292683,
+        "precision": 0.9743589743589743,
+        "recall": 0.8837209302325582,
+        "specificity": 0.9743589743589743,
+        "f1": 0.926829268292683,
+        "f1_macro": 0.926829268292683,
+        "balanced_accuracy": 0.9290399522957662,
+        "roc_auc": 0.9797257006559332,
+        "scenario_recall": {
+          "TIDAK_ADA": [
+            38,
+            39
+          ],
+          "AKSELERASI": [
+            12,
+            12
+          ],
+          "PENGEREMAN": [
+            9,
+            9
+          ],
+          "SUDDEN_LANE_CHANGE": [
+            8,
+            13
+          ],
+          "ZIGZAG": [
+            9,
+            9
+          ]
+        },
+        "f1_mean": 0.9260130718954249,
+        "f1_std": 0.08431423215128711,
+        "f1_n_folds": 5
+      }
+    }
+  }
+}
