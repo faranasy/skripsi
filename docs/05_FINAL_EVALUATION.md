@@ -1,5 +1,7 @@
 # 05 — Evaluasi dan pemilihan model
 
+Lihat [audit ulang dan evaluasi pada 82 rekaman](07_RETRAIN_82_RECORDINGS.md) untuk hasil setelah batch baru ditambahkan.
+
 Evaluasi ini menguji baseline dari 53 rekaman (`27 NORMAL`, `26 BERISIKO`) tanpa augmentation. Setiap prediksi *out-of-fold* (OOF) diperiksa ulang terhadap label, `record_id`, dan fold uji dalam snapshot fitur yang tervalidasi. Lima fold luar menguji kelompok rekaman terpisah, sedangkan tuning dilakukan pada tiga fold internal di dalam bagian training. Threshold tetap 0,50. [Desain dan tabel metrik lengkap](03_MODEL_COMPARISON.md)
 
 ## Pemilihan untuk inferensi per rekaman
